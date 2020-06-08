@@ -1,6 +1,6 @@
 ## What this documentation is about
 - A guide to get you started. Hopefully, we will help you understand usage of FHIR, in context of reference stack, starting from the absolute basics to more advanced usages. 
-- Document the least complex way to get you going. 
+- Document the least resistant way to get you going. 
 - Provide examples, list useful tooling, resources, links etc. 
 - Provide a means to solicit feedbacks and improvements, demonstrate usages, leverage expert opinions 
 
