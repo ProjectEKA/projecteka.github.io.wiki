@@ -38,18 +38,18 @@ The above is the basic structure of a FHIR Bundle.
     * Notice each entry's fullUrl: prefixed with *urn:uuid*, followed by the <uuid>, which is also the "id" of resource. In FHIR specification, this need not be so, but we expect in the format mentioned. (Also as fallback in the HIU User interface, in case we can not resolve the dependencies using the resource id)
 
 
-Lets proceed with the first resource type. 
+So lets say a Lab wants to send over an image or pdf, assuming the requester can interpret the information. for example, a doctor looking at ECG or Blood test result. The lab can provide the result, but does not means of mapping and sending standardised/encoded data - yet. Here, we can use a Media resource to minimally describe and send over data. 
+
 ### Media Resource
-The most basic type of Resource that can contain Health Information is *Media*. A media resource, can contain any attachment - usually inline (preferred). The attachments can be any file - PDF, WORD, JPEG, PNG, MPEG etc. For complete details on FHIR Media Resource, please refer to the the FHIR documentation website. 
+A media resource, can contain any attachment - usually inline (preferred). The attachments can be any file - PDF, WORD, JPEG, PNG, MPEG etc. For complete details on FHIR Media Resource, please refer to the the FHIR documentation website. 
 
-For example of Media resource within the reference stack, please see below. 
-
+Towards the above example, we would probably send over a response like
 ```
 {
     "resourceType": "Media",
     "id": "8789a6c5-c139-4a06-bc4d-7c6ec822fe36",
     "status": "completed",
-    "createdDateTime": "2020-06-05T08:30:00+05:30",
+    "createdDateTime": "2020-04-15T08:30:00+05:30",
     "note": [ 
         {
             "text": "BILATERAL DIGITAL MAMMOGRAPHY and 3D TOMOSYNTHESIS"
@@ -65,6 +65,7 @@ For example of Media resource within the reference stack, please see below.
     }
 }
 ``` 
+
 The above is an example of a Media resource with minimal information. Most of it should be self-explanatory, but it is trying to send over a Digital Mammography report as PDF. 
 * resourceType - must be specified - in this case Media
 * id - unique Id of the Media resource within the bundle context. Please note the relevance to the entry fullUrl as explained above
