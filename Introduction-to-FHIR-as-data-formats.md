@@ -15,3 +15,7 @@
 # What types of health information do we support
 - The reference stack can process and render the 4 types of FHIR resource  - [Observation](https://www.hl7.org/fhir/resourcelist.html), [Condition (Problem)](https://www.hl7.org/fhir/condition.html), [DiagnosticReport](https://www.hl7.org/fhir/diagnosticreport.html), [MedicationRequest](https://www.hl7.org/fhir/medicationrequest.html). Click on the links to check the comprehensive documentation of individual resources. 
 - We do not intend to stop with the above of course. It is evolving, and we would appreciate if you would want to contribute and support more FHIR resource types.  
+
+## Lets get started
+1. Your first FHIR [PHR data packet/envelope](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope)
+2. Sending Reports as bare bone [media attachment](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope)
