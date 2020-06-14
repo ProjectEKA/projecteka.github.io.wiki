@@ -3,3 +3,4 @@ Information types
 - Prescription
 - Diagnostic Report
 - Condition, Problem
+- Files, Medias 
