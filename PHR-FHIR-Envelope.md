@@ -35,10 +35,11 @@ The above is the basic structure of a FHIR Bundle.
 * id - must be unique for each bundle that you want to send. 
 * type - must be "collection" or "document". Collection is meant for assembling disparate resources together,while document is meant for contextual grouping of information. We will explain Bundle type "document" in detail later. 
 * entry - is an array of FHIR resources. As of now, the reference HIU service supports 5 top level resources like "Media", "Observation", "Condition", "MedicationRequest" & "DiagnosticReport". 
-    * Notice each entry's fullUrl: prefixed with *urn:uuid*, followed by the <uuid>, which is also the "id" of resource. In FHIR specification, this need not be so, but we expect in the format mentioned. (Also as fallback in the HIU User interface, in case we can not resolve the dependencies using the resource id)
+    * notice each entry's fullUrl, prefixed with *urn:uuid*, followed by the \<uuid\>. This is also the "id" of resource. In FHIR specification, it need not be so, but ref stack expects so. 
 
+<p>&nbsp;</p>
 
-So lets say a Lab wants to send over an image or pdf, assuming the requester can interpret the information. for example, a doctor looking at ECG or Blood test result. The lab can provide the result, but does not means of mapping and sending standardised/encoded data - yet. Here, we can use a Media resource to minimally describe and send over data. 
+So let's say a Lab wants to send over an image or pdf, assuming the requester can interpret the information. for example, a doctor looking at ECG or Blood test result. The lab can provide the result, but does not means of mapping and sending standardised/encoded data - yet. Here, we can use a Media resource to minimally describe and send over data. 
 
 ### Media Resource
 A media resource, can contain any attachment - usually inline (preferred). The attachments can be any file - PDF, WORD, JPEG, PNG, MPEG etc. For complete details on FHIR Media Resource, please refer to the the FHIR documentation website. 
