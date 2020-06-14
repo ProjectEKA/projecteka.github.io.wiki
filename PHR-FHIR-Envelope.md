@@ -116,5 +116,5 @@ And thats it, you have your first PHR FHIR bundle ready to be encrypted and sent
 
 ### TIPS
 - You are never going to handcode the JSON above. You would use a FHIR client library. 
-- During development, if you are hand-coding a resource, its usually a good idea to validate the resource. For this, you may use one of the validators listed in the reference library/resources section. For example, if I were to use the official FHIR validator jar, I would save the file (entire bundle or individual resource) as a json file and use the following command 
+- During development, if you are hand-coding a resource, its usually a good idea to validate the resource. For this, you may use one of the validators listed in the reference [library/resources](https://github.com/ProjectEKA/projecteka.github.io/wiki/FHIR-libraries) section. For example, if I were to use the official FHIR validator jar, I would save the file (entire bundle or individual resource) as a json file and use the following command 
 >  java -jar org.hl7.fhir.validator.jar AttachedMediaAsReport.json -version 4.0
