@@ -11,4 +11,5 @@ There are tons of really useful resources listed in the FHIR website.
 ## FHIR Validator
 Before you go too far ahead and break your head about why is your data is not accepted or displayed, its a good idea to keep validating the resources that you compose. You can use the following tools (again from the FHIR website)
 - [Reference FHIR resource validator (Java)](https://wiki.hl7.org/Using_the_FHIR_Validator)
+- [Online FHIR resource validator](http://clinfhir.com/validateResource.html)
 
