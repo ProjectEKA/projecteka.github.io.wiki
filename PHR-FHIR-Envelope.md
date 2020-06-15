@@ -74,7 +74,7 @@ The above is an example of a Media resource with minimal information. Most of it
 * createdDateTime - time in UTC format. Note, if the Media resource is sent independently, then you must specify the createdDateTime. 
 * note - textual notes about the media that you are sending. 
 * content - is an attachment, meaning the file you are sending over. 
-    * contentType - Mime type of the content. It upto the HIU viewer what mimetype they can render/display. But typically stick to the following - application/pdf, image/jpef, image/png, application/msword, application/rtf, audio/mpeg, application/dicom
+    * contentType - Mime type of the content. It upto the HIU viewer what mimetype they can render/display. But try to stick to the following - application/pdf, image/jpeg, image/png, application/msword, application/rtf, audio/mpeg, application/dicom
     * title - optional but useful to express what the attachment is for
     * data - base 64 encoded content of file. For example, if I would want to base64 encode a file from command line I would probably do something like below
 ```
