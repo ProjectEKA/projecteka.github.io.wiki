@@ -17,7 +17,7 @@ Typically the most important elements of DiagnosticReports are:
 <p>&nbsp;</p>
 Lets start with a basic pathological test example, and then we go about explaining other types of tests.  
  
-### Simple Pathology Repot 
+### Simple Pathology Report 
 Lets say you would like to convey the Hemoglobin level of an individual. 
 
 <pre><code>
@@ -67,7 +67,7 @@ NOTICE:
 
 <p>&nbsp;</p>
 
-### Simple Pathology Repot (Panel)
+### Simple Pathology Report (Panel)
 What if I wanted to express results of a Panel, which consists of multiple tests and results - like say composed of "Cholesterol" & "Triglyceride"? 
 <pre><code>
 {
@@ -135,7 +135,7 @@ NOTICE:
 
 <p>&nbsp;</p>
 
-### Simple Pathology Repot - attachment
+### Simple Pathology Report - attachment
 What if I wanted to send over an PDF report of blood test? 
 
 <pre><code>
@@ -152,9 +152,6 @@ What if I wanted to send over an PDF report of blood test?
         "status": "final",
         "code": {
           "text": "Complete Blood Count Panel"
-        },
-        "subject": {
-          "display": "Shriya"
         },
         "effectiveDateTime": "2019-11-03T00:00:00+00:00",
         "issued": "2019-11-05T00:00:00+00:00",
@@ -175,3 +172,57 @@ NOTICE:
 1. **presentedForm** - you can transfer any attachment types. contentType describes the mime type of the content. It upto the HIU viewer what mimetype they can render/display. But try to stick to the following - application/pdf, image/jpeg, image/png, application/msword, application/rtf, audio/mpeg, application/dicom. 
 1.1 **data** - is the base64 encoded inline data of the attachment. 
 2. In many ways - its like the [Media](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope) resource we already talked about.   
+
+
+<p>&nbsp;</p>
+
+### Simple Radiology Report - attachment
+Let's say you have a imaging result, a DICOM file, that you want to send over. The simplest thing you can do is send over as attachment. 
+
+
+
+<pre><code>
+{
+  "resourceType": "Bundle",
+  "id": "9473cf69-9fb8-4551-908f-94d0e081b9cc",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:a45840dc-cf6b-4fcc-acec-d54a3bea40ff",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "a45840dc-cf6b-4fcc-acec-d54a3bea40ff",
+        "status": "final",
+        "code": {
+          "text": "BILATERAL DIGITAL MAMMOGRAPHY"
+        },
+        "effectiveDateTime": "2019-11-03T00:00:00+00:00",
+        "issued": "2019-11-05T00:00:00+00:00",
+        "presentedForm": [
+          {
+            "contentType": "application/dicom",
+            "data": "base64 encoded inline data",
+            "title": "BILATERAL DIGITAL MAMMOGRAPHY and 3D TOMOSYNTHESIS"
+          }
+        ]
+      }
+    }
+  ]
+}
+</code></pre>
+
+NOTICE:
+1. **presentedForm** - its the same as before. Only thing is the mimeType is now "application/dicom". The reference HIU viewer understands the mimetype and treats it as DICOM file (it will upload the file to a PACS server, and uses a Web Dicom Viewer to render the image). DICOM image formats and standards are beyond the scope of this documentation. We use typical WADO RS of Dicom Web standards. 
+
+
+<p>&nbsp;</p>
+
+### Radiology Report with Category
+TBD
+
+
+<p>&nbsp;</p>
+
+### Radiology Report with Media
+TBD
+
