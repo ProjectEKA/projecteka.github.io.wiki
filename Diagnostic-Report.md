@@ -14,11 +14,22 @@ Typically the most important elements of DiagnosticReports are:
 
 **IMPORTANT**: You must send either of "results" or "presentedForm" or "media" in the DiagnosticReport. 
 
+
 <p>&nbsp;</p>
-Lets start with a basic pathological test example, and then we go about explaining other types of tests.  
- 
+
+Jump to sections: 
+- [Simple Pathology Report](#simple-pathology-report)
+- [Simple Pathology Report (Panel)](#simple-pathology-report-panel)
+- [Simple Pathology Report (Attachment)](#simple-pathology-report-attachment)
+- [Simple Radiology Report (Attachment)](#simple-radiology-report-attachment)
+- [Radiology Report with Category](#radiology-report-with-category)
+- [Radiology Report with Media](#radiology-report-with-media)
+
+
+
+
 ### Simple Pathology Report 
-Lets say you would like to convey the Hemoglobin level of an individual. 
+Let's start with a basic pathological test example, and then we go about explaining other types of tests.  Let's say you would like to convey the Hemoglobin level of an individual. 
 
 <pre><code>
 {
@@ -135,7 +146,7 @@ NOTICE:
 
 <p>&nbsp;</p>
 
-### Simple Pathology Report - attachment
+### Simple Pathology Report (Attachment)
 What if I wanted to send over an PDF report of blood test? 
 
 <pre><code>
@@ -176,7 +187,7 @@ NOTICE:
 
 <p>&nbsp;</p>
 
-### Simple Radiology Report - attachment
+### Simple Radiology Report (Attachment)
 Let's say you have a imaging result, a DICOM file, that you want to send over. The simplest thing you can do is send over as attachment. 
 
 
