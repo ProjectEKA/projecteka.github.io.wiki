@@ -12,6 +12,9 @@ Typically the most important elements of DiagnosticReports are:
 8. **category** - service category, that classifies the discipline, department or diagnostic service that created the report (e.g. cardiology, biochemistry, hematology, radiology). Reference stack utilizes this element to interpret radiology results, although you may very well adopt a strategy by detecting the "coding" of the "code" - more work - and probably impossible unless the affinity domain agrees to the clinical terminologies and coding standards to adopt. We think **category** is a decent start when such standardization is not possible to begin with. 
 
 
+**IMPORTANT**: You must send either of "results" or "presentedForm" or "media" in the DiagnosticReport. 
+
+<p>&nbsp;</p>
 Lets start with a basic pathological test example, and then we go about explaining other types of tests.  
  
 ### Simple Pathology Repot 
