@@ -47,7 +47,7 @@ and
 
 The above should be pretty self explanatory. But do notice the different between "valueQuantity" and "valueString". 
 
-If when we put this inside the PHR FHIR envelope, it would become 
+If when we put this inside the [PHR FHIR envelope](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope), it would become 
 <pre><code>
   {
     "resourceType": "Bundle",
