@@ -124,10 +124,6 @@ What if I wanted to express results of a Panel, which consists of multiple tests
       "resource": {
         "resourceType": "Observation",
         "id": "33528149-5d21-4097-89f5-9554d308b511",
-        "text": {
-          "status": "additional",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Unstructured data can be sent here</div>"
-        },
         "status": "final",
         "code": {
           "text": "Triglyceride"
