@@ -300,7 +300,7 @@ Now we have all the individual resources explained, lets try to put them togethe
 
 1. Notice how each of the individual resource is an entry in the bundle, the first resource MedicationRequest establishes the references to other resources which all find places in the same bundle. If you put any of the resources in a different bundle, then the envelope is broken. 
 - Also notice that each entry has a "fullUrl" following the pattern "urn:uuid:&lt;uuid&gt;". The "uuid" is same as the "id" of the resource. The same id is referenced from the parent resource, in this case the MedicationRequest.
-2. You can put X number of root resources and X number of references in the same bundle. Just don't make them too big
+2. You can put X number of root resources and X number of references in the same bundle. Just don't make the bundle too big!
 3. Usually better if you group the all the medications requested by the doctor, during the same encounter in the same bundle. That way you can reuse the references to the encounter, practitioner resources as all the individual MedicationRequests refer to the same resources of Encounter and Practitioner. 
 
 
