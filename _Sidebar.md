@@ -6,4 +6,4 @@ Information types
 - [Diagnostic Report](https://github.com/ProjectEKA/projecteka.github.io/wiki/Diagnostic-Report)
 - Condition, Problem
 - [Clinical Documents](https://github.com/ProjectEKA/projecteka.github.io/wiki/Document-Reference)
-- [Discharge Summary](https://github.com/ProjectEKA/projecteka.github.io/wiki/Discharge-Summary.md)
+- [Discharge Summary](https://github.com/ProjectEKA/projecteka.github.io/wiki/Discharge-Summary)
