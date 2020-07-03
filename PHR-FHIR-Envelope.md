@@ -125,7 +125,7 @@ Now if I were to put the "Media Resource" in the bundle's entry section, I would
 ```
 And thats it, you have your first PHR FHIR bundle ready to be encrypted and sent! 
 - Notice how each of the individual resource is an entry in the bundle. If you have referenced resource (from a top level resource like [DiagnosticReport](https://github.com/ProjectEKA/projecteka.github.io/wiki/Diagnostic-Report) or [MedicationRequest](https://github.com/ProjectEKA/projecteka.github.io/wiki/Medication-Request) )  You must put all referencing and referenced resources together in the same bundle, such that all are resolvable from the same bundle. If you put any of the referenced resources in a different bundle, then the envelope is broken.
-- You can put X number of root resources and X number of references in the same bundle. Just don't make them too big
+- You can put X number of root resources and X number of references in the same bundle. Just don't make the single bundle too big! 
 - Usually better if you group the all the relevant resources in the same bundle. For example, consider a doctor prescribing multiple medications during the same encounter, see [Prescription](https://github.com/ProjectEKA/projecteka.github.io/wiki/Medication-Request). That way you can reuse the references such as encounter, practitioner etc resources in the same bundle, as all the Individual MedicationRequests refer to the same resources.
 
 ### TIPS
