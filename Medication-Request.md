@@ -1,5 +1,5 @@
 Prescriptions are described as FHIR MedicationRequest resource. 
-Lets say you would like to describe a doctor's prescription for Antibiotics. 
+Lets say you would like to describe a doctor's prescription for Paracetamol. 
 
 <pre><code>
 
