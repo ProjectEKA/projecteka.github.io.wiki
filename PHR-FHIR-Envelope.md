@@ -33,7 +33,7 @@ All data that you want to transfer, should be in a [FHIR Bundle](https://www.hl7
 
 The above is the basic structure of a FHIR Bundle. 
 * **resourceType*** - must be *Bundle*
-* **id*** - must be unique for each bundle that you want to send. 
+* **id*** - must be unique for each bundle that you want to send. For traceability purpose, its recommended that you provide **id** (and not just for this element) that you must be able to resolve within your system. 
 * **type*** - must be "collection" or "document". Collection is meant for assembling disparate resources together,while document is meant for contextual grouping of information. We will explain Bundle type "document" in detail later. 
 * **entry*** - is an array of FHIR resources. As of now, the reference HIU service supports 5 top level resources like "Media", "Observation", "Condition", "MedicationRequest" & "DiagnosticReport". 
     * notice each entry's fullUrl, prefixed with *urn:uuid*, followed by the \<uuid\>. This is also the "id" of resource. In FHIR specification, it need not be so, but ref stack expects so. 
