@@ -9,7 +9,8 @@
 ## What this is not about
 - Not a dumbed down version of FHIR documentation. Please visit the [HL7 FHIR](http://hl7.org/fhir/) website to get the most comprehensive guide of understanding and using FHIR. 
 - The reference stack is not a FHIR Server. We use FHIR as means to solve syntactic interoperability - making the data machine readable. If you want the information to be machine interoperable, then you ought to be using FHIR in conjunction with clinical terminology mappings (e.g SNOMED-CT, LOINC etc) 
-- Not a support means. 
+- Not a means of providing metadata, coding, terminology references. Please refer to India or other country specific guides for such information. 
+- Not a means of support. You may raise a github issue if you find something wrong, or even better a Pull request. Thanks in advance for that.  
 
 
 # What types of health information do we support
