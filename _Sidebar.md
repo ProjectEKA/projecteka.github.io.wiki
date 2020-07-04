@@ -1,7 +1,7 @@
 [PHR FHIR Envelope](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope)
 Information types
 - [Files, Medias](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope)
-- [Observation, note](https://github.com/ProjectEKA/projecteka.github.io/wiki/Clinical-Notes)
+- [Observation](https://github.com/ProjectEKA/projecteka.github.io/wiki/Observation)
 - [Prescription](https://github.com/ProjectEKA/projecteka.github.io/wiki/Medication-Request)
 - [Diagnostic Report](https://github.com/ProjectEKA/projecteka.github.io/wiki/Diagnostic-Report)
 - Condition, Problem
