@@ -18,5 +18,4 @@
 - We do not intend to stop with the above of course. It is evolving, and we would appreciate if you would want to contribute and support more FHIR resource types. Our immediate target is to support - DocumentReference, Discharge Summary
 
 ## Lets get started
-1. Your first FHIR [PHR data packet/envelope](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope)
-2. Sending Reports as bare bone [media attachment](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope)
+Your first FHIR [PHR data packet/envelope](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope)
