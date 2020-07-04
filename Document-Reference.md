@@ -39,6 +39,7 @@ So lets say we want to transfer clinical notes from a doctor (maybe a OP consult
     }
   ],
   "authenticator": {
+    "display": "Hospital 10001",
     "reference": "Organization/HIP1001"
   },
   "description": "Human readable description - about the document",
@@ -91,5 +92,52 @@ So lets say we want to transfer clinical notes from a doctor (maybe a OP consult
 * **content** - one or more attachments. "**attachment.data**" must be based64 encoded inline data. Check the [media resource guide](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope) on how to encode to base64 data. Please do not send http URL as attachment. "**attachment.contentType**" describes the mimetype of the content. Refer [here](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types) for common mimetypes - however please restrict to the following mimetypes - "application/pdf", "application/msword", "image/png", "image/jpeg", "application/msword", "application/rtf", "video/mpeg" etc. It purely depends on the Patient application or Doctor's application capability of rendering the attachment. 
 * **context** - provides the context of the document - for example the encounter, which if provided is reference to encounter resource within the bundle. "**context.period**" is optional. 
 
+<p>&nbsp;</p>
+Now lets try to add some of the references described above. 
+<pre><code>
+{
+  "resourceType": "Encounter",
+  "id": "E001",
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "AMB",
+    "display": "Outpatient visit"
+  }
+}
+</code></pre>
 
+* **id** - notice the id is same as specified in the **context.encounter** "Encounter/E001
+* **class** - you must provide the "display" text. It is advised that you provide the code if possible. IMB - inpatient, AMB - outpatient/ambulatory, EMER - emergency, FLD - field, VR - virtual, HH - Health at home
 
+And lets add the practitioner resource as well
+
+<pre><code>
+{
+  "resourceType": "Practitioner",
+  "id": "P007",
+  "identifier": [
+     {
+       "system": "http://mciindia.org/",
+       "value": "2318"
+     }
+  ],
+  "name": [
+    {
+      "text": "Manju Sengar",
+      "family": "Sengar",
+      "given": [
+        "Manju"
+      ],
+      "prefix": [
+        "Dr"
+      ],
+      "suffix": [
+        "MD"
+      ]
+    }
+  ]
+}
+</code></pre>
+
+For explanation of the above attributes, please refer [here](https://github.com/ProjectEKA/projecteka.github.io/wiki/Medication-Request#practitioner)
