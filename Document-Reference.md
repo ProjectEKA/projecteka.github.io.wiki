@@ -58,7 +58,7 @@ So lets say we want to transfer clinical notes from a doctor (maybe a OP consult
     {
       "attachment": {
         "contentType": "application/pdf",
-        "title": "Physical",
+        "title": "Clinical Notes",
         "data": "base 64 encoded inline data"
       }
     }
@@ -141,3 +141,138 @@ And lets add the practitioner resource as well
 </code></pre>
 
 For explanation of the above attributes, please refer [here](https://github.com/ProjectEKA/projecteka.github.io/wiki/Medication-Request#practitioner)
+
+
+Lets put all these together in the PHR envelope. 
+
+<pre><code>
+{
+  "resourceType": "Bundle",
+  "id": "89fb2983-9cef-4f67-baa2-4304f37c8ec8",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:21012",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "21012",
+        "masterIdentifier": {
+          "system": "urn:fr:hip",
+          "value": "urn:oid:hip1001.21012"
+        },
+        "status": "current",
+        "docStatus": "final",
+        "type": {
+          "text": "Clinical Note",
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "34108-1",
+              "display": "Outpatient Note"
+            },
+            {
+              "system": "http://egovstandards.gov.in/mdds/CD05.046",
+              "code": "17",
+              "display": "Clinical Note"
+            }
+          ]
+        },
+        "subject": {
+          "display": "Hina Patel",
+          "reference": "Patient/NCP10008"
+        },
+        "date": "2005-12-24T09:43:41+11:00",
+        "author": [
+          {
+            "display": "Dr. Manju Sengar",
+            "reference": "Practitioner/DHID1234"
+          }
+        ],
+        "authenticator": {
+          "display": "Hospital 10001",
+          "reference": "Organization/HIP1001"
+        },
+        "description": "Human readable description - about the document",
+        "securityLabel": [
+          {
+            "text": "Normal",
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+                "code": "N",
+                "display": "Normal"
+              }
+            ]
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "application/pdf",
+              "title": "Clinical Notes",
+              "data": "base 64 encoded inline data"
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/E001",
+              "display": "ambulatory encounter which lead to this document"
+            }
+          ],
+          "period": {
+            "start": "2004-12-23T08:00:00+11:00",
+            "end": "2004-12-23T08:01:00+11:00"
+          }
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:E001",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "E001",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "Outpatient visit"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:DHID1234",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "DHID1234",
+        "identifier": [
+          {
+            "system": "http://mciindia.org/",
+            "value": "2318"
+          }
+        ],
+        "name": [
+          {
+            "text": "Manju Sengar",
+            "family": "Sengar",
+            "given": [
+              "Manju"
+            ],
+            "prefix": [
+              "Dr"
+            ],
+            "suffix": [
+              "MD"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
+</code></pre>
+
+1. Notice how each of the individual resource is an entry in the bundle, the first resource DocumentReference establishes the references to other resources like Encounter and Practitioner, which find places in the same bundle, resolvable by the id (resouce-type/id). If you put any of the referenced resources in a different bundle, then the envelope is broken.
+2. Also notice that each entry has a "fullUrl" following the pattern "urn:uuid:<uuid>". The "uuid" is same as the "id" of the resource. The same id is referenced from the parent resource, in this case the DocumentReference.
+3. You can put X number of root resources and X number of references in the same bundle. Just don't make the bundle too big!
