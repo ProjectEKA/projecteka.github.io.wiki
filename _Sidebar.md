@@ -1,4 +1,4 @@
-[API Documentation](https://github.com/ProjectEKA/projecteka.github.io/wiki/FHR-API-Documentation.md)
+[API Documentation](https://github.com/ProjectEKA/projecteka.github.io/wiki/FHR-API-Documentation)
 
 [PHR FHIR Envelope](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope)
 Information types
