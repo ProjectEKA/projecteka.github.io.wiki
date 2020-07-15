@@ -40,18 +40,30 @@ The reference CM implementation [exposes an API](https://github.com/ProjectEKA/c
 Please see below for examples:
 ```
 {
-    "code": "Condition",
-    "display": "Condition"
+  "code": "Condition",
+  "display": "Condition"
 },
 {
-    "code": "Observation",
-    "display": "Observation"
+  "code": "Observation",
+  "display": "Observation"
 },
 {
-    "code": "DiagnosticReport",
-    "display": "Diagnostic Report"
+  "code": "DiagnosticReport",
+  "display": "Diagnostic Report"
 },
 {
-    "code": "MedicationRequest",
-    "display": "Medication Request"
+  "code": "MedicationRequest",
+  "display": "Prescribed Medications"
+},
+{
+  "code": "DocumentReference",
+  "display": "Clinical Documents"
+},
+{
+  "code": "Prescription",
+  "display": "Prescription"
+},
+{
+  "code": "DischargeSummary",
+  "display": "Discharge Summary"
 }
