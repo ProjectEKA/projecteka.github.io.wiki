@@ -6,118 +6,271 @@ All data that you want to transfer, should be in a [FHIR Bundle](https://www.hl7
 ### The basic Bundle 
 ```
 {
-    "resourceType": "Bundle",
-    "id": "fe13172d-107f-4004-8d01-ebcc9c2485cb",
-    "type": "collection",
-    "entry": [
-        {
-            "fullUrl": "urn:uuid:8789a6c5-c139-4a06-bc4d-7c6ec822fe36",
-            "resource": {
-                "resourceType": "Media",
-                "id": "8789a6c5-c139-4a06-bc4d-7c6ec822fe36",
-                ....
-            }
+  "resourceType": "Bundle",
+  "id": "bundle01",
+  "meta": {
+    "lastUpdated": "2020-01-01T15:32:26.605+05:30"
+  },
+  "timestamp": "2020-01-01T15:32:26.605+05:30",
+  "identifier": {
+    "system": "https://example.hospital.com/pr",
+    "value": "bundle01"
+  },
+  "type": "document",
+  "entry": [
+    {
+      "fullUrl": "Composition/1",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "1",
+        "date": "2020-01-01T15:32:26.605+05:30",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2020-01-01T15:32:26.605+05:30"
         },
-        {
-            "fullUrl": "urn:uuid:12d593df-dece-4a74-8bd9-b89ee769e316",
-            "resource": {
-                "resourceType": "Observation",
-                "id": "12d593df-dece-4a74-8bd9-b89ee769e316",
-                ....
+        "identifier": {
+          "system": "https://example.hospital.com/documents",
+          "value": "645bb0c3-ff7e-4123-bef5-3852a4784813"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "https://affinitydomain.in/sct",
+              "code": "440545006",
+              "display": "Prescription record"
             }
-        }, 
-        .... 
-    ]
+          ]
+        },
+        "subject": {
+          "reference": "Patient/1",
+          "display" : "Hina Patel" 
+        },
+        "author": [
+          {
+            "reference": "Practitioner/1"
+            "display" : "Dr. Manju Sengar"  
+          }
+        ],
+        "title": "Prescription record",
+        "section": [
+          {
+            "title": "Prescription record",
+            "code": {
+              "coding": [
+                {
+                  "system": "https://affinitydomain.in/sct",
+                  "code": "440545006",
+                  "display": "Prescription record"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "MedicationRequest/1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "MedicationRequest/1",
+      "resource": {
+        "id": "1",
+        "resourceType": "MedicationRequest",
+        ... 
+        
+      }
+    }
+  ]
 }
 ```
 
-The above is the basic structure of a FHIR Bundle. 
+The above is the basic structure of a PHR FHIR Bundle. 
 * **resourceType*** - must be *Bundle*
 * **id*** - must be unique for each bundle that you want to send. For traceability purpose, its recommended that you provide **id** (for every resource) that you must be able to resolve within your system. 
-* **type*** - must be "collection" or "document". Collection is meant for assembling disparate resources together,while document is meant for contextual grouping of information. We will explain Bundle type "document" in detail later. 
-* **entry*** - is an array of FHIR resources. As of now, the reference HIU service supports 5 top level resources like "Media", "Observation", "Condition", "MedicationRequest" & "DiagnosticReport". 
-    * notice each entry's fullUrl, prefixed with *urn:uuid*, followed by the \<uuid\>. This is also the "id" of resource. In FHIR specification, it need not be so, but ref stack expects so. 
+* **timestamp*** - should be time of issue of the document. 
+* **identifier*** - should be an identifier by which you can trace the document back to your system 
+* **type*** - must be "document". The first resource must be a composition in the bundle, and is meant for contextual grouping of information. 
+* **entry*** - is an array of FHIR resources. As of now, the reference HIU service supports top level Health Information (HI) types like - "Prescription", "Diagnostic Report", "Discharge Summary", "OP Consultation", which may contain resources like "Observation", "Condition", "MedicationRequest", "DocumentReference", "DiagnosticReport", "Procedure"  - and also other reference entities like "Medication", "Practitioner", "Patient", "Organization",  etc.  
+
+### IMPORTANT
+* notice each bundle entry's fullUrl: there are 2 ways to specify so. 
+  *  specified as "resource-type/id", as logical URL, and resolvable within the bundle. Each resource id must be also specified. 
+  *  specified as *urn:uuid*, followed by the \<uuid\>. This is also the "id" of resource. 
+* All entries must be resolvable in the bundle
+* Please do not provide absolute URL for any references
 
 <p>&nbsp;</p>
 
-So let's say a Lab wants to send over an image or pdf, assuming the requester can interpret the information. for example, a doctor looking at ECG or Blood test result. The lab can provide the result, but does not means of mapping and sending standardised/encoded data - yet. Here, we can use a Media resource to minimally describe and send over data. 
+So let's say the Doctor wants to just prescribe a medication, her EMR/EHR can provide basic details in textual format, but does not means of mapping and sending standardised/encoded data - yet. Here, we can use a MedicationRequest resource to minimally describe and send over data. 
 
-### Media Resource
-A media resource, can contain any attachment - usually inline (preferred). The attachments can be any file - PDF, WORD, JPEG, PNG, MPEG etc. For complete details on FHIR Media Resource, please refer to the the FHIR documentation website. 
+### MedicationRequest Resource
+MedicationRequest resource, must mention what is the medication (either as simple CodeableConcept or as Reference to Medication). For complete details, please refer to FHIR [MedicationRequest](https://www.hl7.org/fhir/medicationrequest.html) documentation. 
 
 Towards the above example, we would probably send over a response like
 ```
 {
-    "resourceType": "Media",
-    "id": "8789a6c5-c139-4a06-bc4d-7c6ec822fe36",
-    "status": "completed",
-    "createdDateTime": "2020-04-15T08:30:00+05:30",
-    "note": [ 
-        {
-            "text": "BILATERAL DIGITAL MAMMOGRAPHY and 3D TOMOSYNTHESIS"
-        },
-        { 
-            "text":"No particular impression"
-        }
-    ],
-    "content": {
-        "contentType": "application/pdf",
-        "data":"<base 64 encoded content of the file>"
-        "title": "BILATERAL DIGITAL MAMMOGRAPHY and 3D TOMOSYNTHESIS"
+  "id": "1",
+  "resourceType": "MedicationRequest",
+  "subject": {
+    "reference": "Patient/1",
+    "display": "Hina Patel"
+  },
+  "status": "active",
+  "intent": "order",
+  "requester": {
+    "reference": "Practitioner/1",
+    "display": "Dr Manju Sengar"
+  },
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "https://whocc.no/atc",
+        "code": "N02BE01",
+        "display": "Paracetamol 500mg"
+      }
+    ]
+  },
+  "authoredOn": "2020-01-01",
+  "dosageInstruction": [
+    {
+      "text": "1 tablet twice a day",
+      "route": {
+        "text": "Oral"
+      }
     }
+  ],
+  "reasonReference": [
+    {
+      "reference": "Condition/1",
+      "display": "Fever"
+    }
+  ]
 }
 ``` 
 
-The above is an example of a Media resource with minimal information. Most of it should be self-explanatory, but it is trying to send over a Digital Mammography report as PDF. 
-* **resourceType*** - must be specified - in this case Media
-* **id*** - unique Id of the Media resource within the bundle context. Please note the relevance to the entry fullUrl as explained above
-* **status*** - complete. Usually. For other status values - check FHIR Media documentation. 
-* **createdDateTime*** - time in UTC format. Note, if the Media resource is sent independently, then you must specify the createdDateTime. 
-* **note*** - textual notes about the media that you are sending. 
-* **content*** - is an attachment, meaning the file you are sending over. 
-    * contentType - Mime type of the content. It upto the HIU viewer what mimetype they can render/display. But try to stick to the following - application/pdf, image/jpeg, image/png, application/msword, application/rtf, audio/mpeg, application/dicom
-    * title - optional but useful to express what the attachment is for
-    * data - base 64 encoded content of file. For example, if I would want to base64 encode a file from command line I would probably do something like below
+The above is an example of a Medication Request resource with minimal information. Most of it should be self-explanatory, but it is trying to say that Paracetamol 500mg was prescribed for Fever. 
+* **resourceType*** - must be specified - in this case MedicationRequest
+* **id*** - unique Id of the MedicationRequest resource within the bundle context. Please note the relevance to the entry fullUrl as explained above
+* **status*** - active. Usually. For other status values - check FHIR MedicationRequest documentation. 
+* **authoredOn*** - time in UTC format. Note, if the Media resource is sent independently, then you must specify the createdDateTime. 
+* **intent*** - order, check FHIR documentation for more options.  
 
-For example: in Java: 
-<pre><code>
-    String input = "your-content-as-fhir-bundle";
-    String content = Base64.getEncoder().encodeToString(input.getBytes());
-</code></pre>
 
-Or from shell:
-<pre><code>
-openssl base64 -in &lt;infile&gt; -out &lt;outfile&gt;
-</code></pre>
 
 #### Putting it altogether
-Now if I were to put the "Media Resource" in the bundle's entry section, I would have something like below. 
+Now if I were to put the "MedicationRequest" in the bundle's entry section, I would have something like below. 
 ```
 {
   "resourceType": "Bundle",
-  "id": "fe13172d-107f-4004-8d01-ebcc9c2485cb",
-  "type": "collection",
+  "id": "bundle01",
+  "meta": {
+    "lastUpdated": "2020-01-01T15:32:26.605+05:30"
+  },
+  "timestamp": "2020-01-01T15:32:26.605+05:30",
+  "identifier": {
+    "system": "https://example.hospital.com/pr",
+    "value": "bundle01"
+  },
+  "type": "document",
   "entry": [
     {
-      "fullUrl": "urn:uuid:8789a6c5-c139-4a06-bc4d-7c6ec822fe36",
-      {
-        "resourceType": "Media",
-        "id": "8789a6c5-c139-4a06-bc4d-7c6ec822fe36",
-        "status": "completed",
-        "createdDateTime": "2020-06-05T08:30:00+05:30",
-        "note": [
+      "fullUrl": "Composition/1",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "1",
+        "date": "2020-01-01T15:32:26.605+05:30",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2020-01-01T15:32:26.605+05:30"
+        },
+        "identifier": {
+          "system": "https://example.hospital.com/documents",
+          "value": "645bb0c3-ff7e-4123-bef5-3852a4784813"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "https://affinitydomain.in/sct",
+              "code": "440545006",
+              "display": "Prescription record"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/1",
+          "display": "Hina Patel"
+        },
+        "author": [
           {
-            "text": "BILATERAL DIGITAL MAMMOGRAPHY and 3D TOMOSYNTHESIS"
-          },
-          {
-            "text": "No particular impression"
+            "reference": "Practitioner/1",
+            "display": "Dr. Manju Sengar"
           }
         ],
-        "content": {
-          "contentType": "application/pdf",
-          "data": "<do not forget to put base 64 encoded content of the file>",
-          "title": "BILATERAL DIGITAL MAMMOGRAPHY and 3D TOMOSYNTHESIS"
-        }
+        "title": "Prescription record",
+        "section": [
+          {
+            "title": "Prescription record",
+            "code": {
+              "coding": [
+                {
+                  "system": "https://affinitydomain.in/sct",
+                  "code": "440545006",
+                  "display": "Prescription record"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "MedicationRequest/1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "MedicationRequest/1",
+      "resource": {
+        "id": "1",
+        "resourceType": "MedicationRequest",
+        "subject": {
+          "reference": "Patient/1",
+          "display": "Hina Patel"
+        },
+        "status": "active",
+        "intent": "order",
+        "requester": {
+          "reference": "Practitioner/1",
+          "display": "Dr Manju Sengar"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://whocc.no/atc",
+              "code": "N02BE01",
+              "display": "Paracetamol 500mg"
+            }
+          ]
+        },
+        "authoredOn": "2020-01-01",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet twice a day",
+            "route": {
+              "text": "Oral"
+            }
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Condition/1",
+            "display": "Fever"
+          }
+        ]
       }
     }
   ]
@@ -126,10 +279,9 @@ Now if I were to put the "Media Resource" in the bundle's entry section, I would
 And thats it, you have your first PHR FHIR bundle ready to be encrypted and sent! 
 - Notice how each of the individual resource is an entry in the bundle. If you have referenced resource (from a top level resource like [DiagnosticReport](https://github.com/ProjectEKA/projecteka.github.io/wiki/Diagnostic-Report) or [MedicationRequest](https://github.com/ProjectEKA/projecteka.github.io/wiki/Medication-Request) )  You must put all referencing and referenced resources together in the same bundle, such that all are resolvable from the same bundle. If you put any of the referenced resources in a different bundle, then the envelope is broken.
 - You can put X number of root resources and X number of references in the same bundle. Just don't make the single bundle too big! 
-- Usually better if you group the all the relevant resources in the same bundle. For example, consider a doctor prescribing multiple medications during the same encounter, see [Prescription](https://github.com/ProjectEKA/projecteka.github.io/wiki/Medication-Request). That way you can reuse the references such as encounter, practitioner etc resources in the same bundle, as all the individual MedicationRequests refer to the same resources of Encounter and Practitioner.
+- Notice how the composition mentions that the document is a "Prescription" record.  This way relevant and contextual information are grouped together in the same bundle. If the doctor was prescribing multiple medications during the same clinical encounter, see [Prescription](https://github.com/ProjectEKA/projecteka.github.io/wiki/Medication-Request), all prescribed medications could be done in the same documented. This way you can also reuse the references such as encounter, practitioner etc resources in the same bundle, as all the individual MedicationRequests refer to the same resources of Encounter and Practitioner.
 
 ### TIPS
 - You are never going to handcode the JSON above! You would use a FHIR client library. There are many in many different programming language in the FHIR references for developers/implementers. 
 - During development, its usually a good idea to validate the resource. For this, you may use one of the validators listed in the reference [library/resources](https://github.com/ProjectEKA/projecteka.github.io/wiki/FHIR-libraries) section. For example, the following example validates the entire file content (json)
 >  java -jar org.hl7.fhir.validator.jar AttachedMediaAsReport.json -version 4.0
-- Media is a basic resource and usually does not have any semantic meaning, so they are hardly ever used as a standalone top level resource within the envelope/bundle, you should consider using the [DocumentReference](https://github.com/ProjectEKA/projecteka.github.io/wiki/Document-Reference) which are used to send over Clinical documents. 
