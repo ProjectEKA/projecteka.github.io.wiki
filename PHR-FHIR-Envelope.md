@@ -53,6 +53,10 @@ All data that you want to transfer, should be in a [FHIR Bundle](https://www.hl7
           }
         ],
         "title": "Prescription record",
+        "encounter" : {
+           "reference": "Encounter/7fce6ec8-5013-4a27-b0a6-c43232608cda",
+           "display": "OP Visit"
+        },
         "section": [
           {
             "title": "Prescription record",
@@ -75,6 +79,19 @@ All data that you want to transfer, should be in a [FHIR Bundle](https://www.hl7
       }
     },
     {
+        "fullUrl": "Encounter/7fce6ec8-5013-4a27-b0a6-c43232608cda",
+        "resource": {
+          "resourceType": "Encounter",
+          "id": "7fce6ec8-5013-4a27-b0a6-c43232608cda",
+          "status": "finished",
+          "class": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "AMB",
+            "display": "Outpatient visit"
+          }
+        }
+    },
+    {
       "fullUrl": "MedicationRequest/1",
       "resource": {
         "id": "1",
@@ -94,6 +111,16 @@ The above is the basic structure of a PHR FHIR Bundle.
 * **identifier*** - should be an identifier by which you can trace the document back to your system 
 * **type*** - must be "document". The first resource must be a composition in the bundle, and is meant for contextual grouping of information. 
 * **entry*** - is an array of FHIR resources. As of now, the reference HIU service supports top level Health Information (HI) types like - "Prescription", "Diagnostic Report", "Discharge Summary", "OP Consultation", which may contain resources like "Observation", "Condition", "MedicationRequest", "DocumentReference", "DiagnosticReport", "Procedure"  - and also other reference entities like "Medication", "Practitioner", "Patient", "Organization",  etc.  
+
+### Composition
+The composition is the first resource in the bundle and acts as a *.. logical package that provides a single coherent statement of meaning, establishes its own context and that has clinical attestation with regard to who is making the statement*. It defines the structure and content necessary for a document. Note, it alone does not mean anything, but along with its sections and entries allow grouping and packaging of all other resources, which when referenced from Composition must be included as entries in the Bundle.
+* **title*** - Must be provided and must broadly describe what the composition is about. 
+* **type*** - should specify what the type of the document is. For example "440545006" is meant for "Prescription Record" is SNOMED-CT. 
+* **encounter*** - provides the context of visit or clinical encounter. 
+* **subject*** - the patient reference. You can provide a minimal information. You should also provide a "display" attribute (typically the name) for the subject. 
+* **author*** - specifies the practitioner who is author of the document. In some context, this maybe an Organization resource reference as well. Again, please provide a "display" attribute as well.  
+* **section*** - sections and their entries are used to list out the top level resources the document is composed of. For example, in the example above, it may contain list of MedicationRequest (even a DocumentReference or Binary containing an image). Note, do not include the referenced resources (e.g. Patient, Encounter, Practitioner etc) in the section.entry[] - such resources must be available in the bundle, but need not be included in the section.list[]. 
+
 
 ### IMPORTANT
 * notice each bundle entry's fullUrl: there are 2 ways to specify so. 
@@ -211,6 +238,10 @@ Now if I were to put the "MedicationRequest" in the bundle's entry section, I wo
           }
         ],
         "title": "Prescription record",
+        "encounter" : {
+           "reference": "Encounter/7fce6ec8-5013-4a27-b0a6-c43232608cda",
+           "display": "OP Visit"
+        },
         "section": [
           {
             "title": "Prescription record",
@@ -231,6 +262,19 @@ Now if I were to put the "MedicationRequest" in the bundle's entry section, I wo
           }
         ]
       }
+    },
+    {
+        "fullUrl": "Encounter/7fce6ec8-5013-4a27-b0a6-c43232608cda",
+        "resource": {
+          "resourceType": "Encounter",
+          "id": "7fce6ec8-5013-4a27-b0a6-c43232608cda",
+          "status": "finished",
+          "class": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "AMB",
+            "display": "Outpatient visit"
+          }
+        }
     },
     {
       "fullUrl": "MedicationRequest/1",
