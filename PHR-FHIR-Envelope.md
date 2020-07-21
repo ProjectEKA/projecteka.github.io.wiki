@@ -327,7 +327,7 @@ And thats it, you have your first PHR FHIR bundle ready to be encrypted and sent
 - Notice how the composition mentions that the document is a "Prescription" record.  This way relevant and contextual information are grouped together in the same bundle. If the doctor was prescribing multiple medications during the same clinical encounter, see [Prescription](https://github.com/ProjectEKA/projecteka.github.io/wiki/Medication-Request), all prescribed medications could be done in the same document. This way you can also reuse the references such as encounter, practitioner etc resources in the same bundle, as all the individual MedicationRequests refer to the same resources of Encounter and Practitioner.
 
 ### IMPORTANT
-- Check with India or Country specific guidelines for Terminologies, Codings and Standards. The above example, mentions "440545006" as "Prescription Record" code, but it maybe very well be a LOINC code. Same applies for any code/concept for Medication (e.g. medicationRequest.medicationCodeableConcept). 
+- Check with India or Country specific guidelines for Terminologies, Codings and Standards. The above example, mentions "440545006" as "Prescription Record" code, but it maybe very well be a LOINC document code. Same applies for any code/concept for Medication (e.g. medicationRequest.medicationCodeableConcept). 
 - Composition bundle maybe subjected to specific profile or structures defined by the country. Please check with relevant authority for such conformance. 
 
 ### TIPS
