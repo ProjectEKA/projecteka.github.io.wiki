@@ -13,3 +13,6 @@ Information types
 - Condition, Problem
 - [Clinical Documents](https://github.com/ProjectEKA/projecteka.github.io/wiki/Document-Reference)
 - [Discharge Summary](https://github.com/ProjectEKA/projecteka.github.io/wiki/Discharge-Summary)
+
+Updates
+- [updates](https://github.com/ProjectEKA/projecteka.github.io/wiki/Updates.md)
