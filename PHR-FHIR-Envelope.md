@@ -169,6 +169,12 @@ Towards the above example, we would probably send over a response like
       }
     }
   ],
+  "dispenseRequest": {
+      "quantity": {
+        "value": “10”,
+        "unit": "TAB",
+      }
+  },				
   "reasonReference": [
     {
       "reference": "Condition/1",
@@ -184,6 +190,9 @@ The above is an example of a Medication Request resource with minimal informatio
 * **status*** - active. Usually. For other status values - check FHIR MedicationRequest documentation. 
 * **authoredOn*** - time in UTC format. Note, if the Media resource is sent independently, then you must specify the createdDateTime. 
 * **intent*** - order, check FHIR documentation for more options.  
+* **medicationCodebableConcept** - or **medicationReference** must be specified. 
+* **dosageInstruction** - at least the *dosage.text* must be specified. 
+
 
 
 
@@ -309,6 +318,12 @@ Now if I were to put the "MedicationRequest" in the bundle's entry section, I wo
             }
           }
         ],
+        "dispenseRequest": {
+           "quantity": {
+              "value": “10”,
+              "unit": "TAB",
+           }
+        },
         "reasonReference": [
           {
             "reference": "Condition/1",
