@@ -15,4 +15,4 @@ Information types
 - [Discharge Summary](https://github.com/ProjectEKA/projecteka.github.io/wiki/Discharge-Summary)
 
 Updates
-- [updates](https://github.com/ProjectEKA/projecteka.github.io/wiki/Updates.md)
+- [Updates](https://github.com/ProjectEKA/projecteka.github.io/wiki/Updates)
