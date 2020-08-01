@@ -8,9 +8,9 @@
 
 Documents
 - [Prescription](https://github.com/ProjectEKA/projecteka.github.io/wiki/Prescription)
-- [Diagnostic Report](https://github.com/ProjectEKA/projecteka.github.io/wiki/Diagnostic-Report)
+- [Diagnostic Report](https://github.com/ProjectEKA/projecteka.github.io/wiki/Diagnostic-Report-Document)
 - [Discharge Summary](https://github.com/ProjectEKA/projecteka.github.io/wiki/Discharge-Summary)
-- [OP Consultation](https://github.com/ProjectEKA/projecteka.github.io/wiki/Diagnostic-Report)
+- [OP Consultation](https://github.com/ProjectEKA/projecteka.github.io/wiki/OP-Consultation)
 
 Updates
 - [Updates](https://github.com/ProjectEKA/projecteka.github.io/wiki/Updates)
