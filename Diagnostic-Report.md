@@ -1,3 +1,5 @@
+:warning: `This documentation is for Diagnostic Report as independent resource in a collection bundle. `
+
 You may send more structured information for a Diagnostic Report (advised) instead of expressing as bare bone "Media" resource. 
 You would use [FHIR DiagnosticReport](https://www.hl7.org/fhir/diagnosticreport.html) resource. Now DiagnosticReport formatting and mapping can be as complicated you want it to be. For simplicity sake we document the most basic information below. 
 Typically the most important elements of DiagnosticReports are:
