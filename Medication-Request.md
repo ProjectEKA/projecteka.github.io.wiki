@@ -1,4 +1,4 @@
-:warning: `This page is for individual medication requests, and not for medications in a prescription`
+:warning: `This page is for individual medication requests, and not for medications in a [prescription](https://github.com/ProjectEKA/projecteka.github.io/wiki/Prescription)`
 
 Medication Request is described as FHIR MedicationRequest resource. 
 Lets say you would like to describe a doctor's prescription for Paracetamol. 
