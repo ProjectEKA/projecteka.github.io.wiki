@@ -7,7 +7,7 @@
 [PHR FHIR Envelope](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope)
 
 Documents
-- [Prescription](https://github.com/ProjectEKA/projecteka.github.io/wiki/Discharge-Summary)
+- [Prescription](https://github.com/ProjectEKA/projecteka.github.io/wiki/Prescription)
 - [Diagnostic Report](https://github.com/ProjectEKA/projecteka.github.io/wiki/Diagnostic-Report)
 - [Discharge Summary](https://github.com/ProjectEKA/projecteka.github.io/wiki/Discharge-Summary)
 - [OP Consultation](https://github.com/ProjectEKA/projecteka.github.io/wiki/Diagnostic-Report)
