@@ -5,14 +5,12 @@
 
 
 [PHR FHIR Envelope](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope)
-Information types
-- [Files, Medias](https://github.com/ProjectEKA/projecteka.github.io/wiki/PHR-FHIR-Envelope)
-- [Observation](https://github.com/ProjectEKA/projecteka.github.io/wiki/Observation)
-- [Prescription](https://github.com/ProjectEKA/projecteka.github.io/wiki/Medication-Request)
+
+Documents
+- [Prescription](https://github.com/ProjectEKA/projecteka.github.io/wiki/Discharge-Summary)
 - [Diagnostic Report](https://github.com/ProjectEKA/projecteka.github.io/wiki/Diagnostic-Report)
-- Condition, Problem
-- [Clinical Documents](https://github.com/ProjectEKA/projecteka.github.io/wiki/Document-Reference)
-- [Discharge Summary](https://github.com/ProjectEKA/projecteka.github.io/wiki/Discharge-Summary)
+- [Discharge Summary](https://github.com/ProjectEKA/projecteka.github.io/wiki/Diagnostic-Report)
+- [OP Consultation](https://github.com/ProjectEKA/projecteka.github.io/wiki/Diagnostic-Report)
 
 Updates
 - [Updates](https://github.com/ProjectEKA/projecteka.github.io/wiki/Updates)
