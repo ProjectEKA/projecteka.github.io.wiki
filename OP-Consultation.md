@@ -1,0 +1,1 @@
+This page intends to explain the structures of a Outpatient (OP) consultation between a Practitioner and Patient. 
