@@ -1,0 +1,1 @@
+Prescriptions are described as FHIR Document with the type being specific to a prescription recorrdd. Lets say you would like to describe a doctor's prescription for Paracetamol.
