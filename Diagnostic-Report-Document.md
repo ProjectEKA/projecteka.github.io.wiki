@@ -1,0 +1,1 @@
+A document intended to send over Diagnostic Report(s) and formatting and mapping so, can be as complicated you want it to be. For simplicity sake we will start with document with most basic information below. 
