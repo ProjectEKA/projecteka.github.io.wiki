@@ -18,6 +18,10 @@ This page documents the error codes that are used in the reference system.
 | 2500 | Unknown Error | Server side error that was unexpected |
 | 2503 | Service down | One or more internal service is down | 
 | 2504 | External resource unavailable | Database or other network resource is not available |
+| 2505	| Invalid Bridge Registry Request | | 
+| 2506	| Invalid Bridge Service Request | | 
+| 2507	| Invalid CM Service Request | | 
+| 2508	| Invalid CM Registration Entry | | 
 
 ### CM Error Codes (WIP)
 |Code |Description | Explanation |
