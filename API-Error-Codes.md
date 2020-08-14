@@ -22,7 +22,58 @@ This page documents the error codes that are used in the reference system.
 ### CM Error Codes (WIP)
 |Code |Description | Explanation |
 | --- | ----------- | ---------- |
-| 1401 | Invalid Token | Token is invalid or expired |
+|1401|	Token is invalid or expired | Token is invalid or expired |
+|1402|	Care Context Not Found | |
+|1403|	Incorrect Refresh Token | |
+|1404|	No patient Found | |
+|1405|	Invalid OTP | |
+|1406|	OTP Expired | |
+|1407|	OTP request limit exceeded | |
+|1408|	Invalid OTP attempts exceeded | |
+|1409|	Duplicate discovery request | |
+|1410|	Consent Artefact Expired | |
+|1411|	Invalid State | |
+|1412|	Request Already Exists | |
+|1413|	Invalid Link Reference | |
+|1414|	User not found | |
+|1415|	Consent Request not found | |
+|1416|	Consent Artefact not found | |
+|1417|	Invalid Requester | |
+|1418|	Invalid Date Range | |
+|1419|	Invalid HI Type | |
+|1420|	Invalid Purpose of Use | |
+|1421|	Invalid Provider or Care-Context | |
+|1422|	Can not process response from Gateway | |
+|1423|	User temporarily blocked | |
+|1424|	Transaction PIN is already created | |
+|1425|	Invalid Transaction PIN | |
+|1427|	Transaction ID not found | |
+|1428|	Consent not granted | |
+|1429|	PIN Attempts exceeded | |
+|1430|	Invalid Session | |
+|1431|	Invalid Scope | |
+|1432|	Invalid Recovery Request | |
+|1433|	Username or password incorrect | |
+|1434|	User already exists | |
+|1435|	Consent Request expired | |
+|1436|	Invalid Auth Method | |
+|1437|	Account not found | |
+|1500|	Unknown error occurred | |
+|1501|	Queue not found | |
+|1502|	Database operation failed | |
+|1503|	Unable to connect to provider registry | |
+|1504|	No result from Gateway | |
+|1505|	Provider not found | |
+|1506|	Invalid callback resp id | |
+|1507|	Failed to get linked care contexts | |
+|1508|	Consent Artefact forbidden | |
+|1509|	Transaction PIN does not exist | |
+|1510|	Bad request from Gateway | |
+|1511|	Network Service Error | |
+|1503|	Service is down | |
+|1512|	Discovery request not found | |
+|1513|	Invalid Request | |
+|1514|	Unable to fetch last resource date | |
 
 ### HIU Bridge/Health-Repository Error Codes (WIP)
 |Code |Description | Explanation |
