@@ -23,7 +23,7 @@ This page documents the error codes that are used in the reference system.
 | 2507	| Invalid CM Service Request | | 
 | 2508	| Invalid CM Registration Entry | | 
 
-### CM Error Codes (WIP)
+### CM Error Codes 
 |Code |Description | Explanation |
 | --- | ----------- | ---------- |
 |1401|	Token is invalid or expired | Token is invalid or expired |
@@ -79,7 +79,7 @@ This page documents the error codes that are used in the reference system.
 |1513|	Invalid Request | |
 |1514|	Unable to fetch last resource date | |
 
-### HIP Bridge/Health-Repository Error Codes (WIP)
+### HIP Bridge/Health-Repository Error Codes
 |Code |Description | Explanation |
 | --- | ----------- | ---------- |
 | 3401| Invalid Token for link Confirmation | Token is invalid or expired | 
@@ -101,7 +101,7 @@ This page documents the error codes that are used in the reference system.
 | 3507| Failed to Get Linked Care-Contexts| | 
 
 
-### HIU Bridge/Health-Repository Error Codes (WIP)
+### HIU Bridge/Health-Repository Error Codes
 |Code |Description | Explanation |
 | --- | ----------- | ---------- |
 | 4400 | Bad Request | Required attributes not provided or Request information is not as expected |
