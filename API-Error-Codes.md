@@ -79,13 +79,27 @@ This page documents the error codes that are used in the reference system.
 |1513|	Invalid Request | |
 |1514|	Unable to fetch last resource date | |
 
-### HIU Bridge/Health-Repository Error Codes (WIP)
+### HIP Bridge/Health-Repository Error Codes (WIP)
 |Code |Description | Explanation |
 | --- | ----------- | ---------- |
 | 3401 | Invalid Token | Token is invalid or expired |
 
 
-### HIP Bridge/Health-Repository Error Codes (WIP)
+### HIU Bridge/Health-Repository Error Codes (WIP)
 |Code |Description | Explanation |
 | --- | ----------- | ---------- |
 | 4400 | Bad Request | Required attributes not provided or Request information is not as expected |
+| 4401	| Unauthorized request| | 
+| 4404	| Consent request not found| | 
+| 4406| 	Invalid Data Flow Entry| | 
+| 4407	| Patient Not Found| | 
+| 4420| 	Invalid Purpose of Use| | 
+| 4422| 	Invalid Data from Gateway | | 
+| 4450	| Invalid Username or password | | 
+| 4500	| Unknown error occurred | | 
+| 4504	| No result from Gateway| | 
+| 4550	| Undefined queue| | 
+| 4551	| Consent Artefact not found| | 
+| 4552| 	Validation failed| | 
+| 4553	| Failed to Notify Consent Manager| | 
+| 4503	| SERVICE_DOWN| | 
