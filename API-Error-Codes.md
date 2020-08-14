@@ -82,7 +82,23 @@ This page documents the error codes that are used in the reference system.
 ### HIP Bridge/Health-Repository Error Codes (WIP)
 |Code |Description | Explanation |
 | --- | ----------- | ---------- |
-| 3401 | Invalid Token | Token is invalid or expired |
+| 3401| Invalid Token for link Confirmation | Token is invalid or expired | 
+| 3402| Care Context Not found | | 
+| 3403| Multiple patients found | | 
+| 3404| No Patients Found | | 
+| 3405| Invalid OTP| | 
+| 3406| OTP Expired | | 
+| 3407| Discovery Request Not Found | | 
+| 3408| Link Expired| | 
+| 3409| Duplicate Discovery Request| | 
+| 3410| Expired Key Pair| | 
+| 3413| No Link Request Found| | 
+| 3416| Consent Artefact Not Found| | 
+| 3429| Duplicate Request| | 
+| 3500| Internal Server Error | | 
+| 3501| OTP Generation Failed| | 
+| 3502| Health Information Not Found| | 
+| 3507| Failed to Get Linked Care-Contexts| | 
 
 
 ### HIU Bridge/Health-Repository Error Codes (WIP)
