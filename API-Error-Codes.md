@@ -78,6 +78,8 @@ This page documents the error codes that are used in the reference system.
 |1512|	Discovery request not found | |
 |1513|	Invalid Request | |
 |1514|	Unable to fetch last resource date | |
+|1439|	Care context already linked | |
+
 
 ### HIP Bridge/Health-Repository Error Codes
 |Code |Description | Explanation |
