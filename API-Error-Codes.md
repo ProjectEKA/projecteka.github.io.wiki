@@ -62,6 +62,7 @@ This page documents the error codes that are used in the reference system.
 |1435|	Consent Request expired | |
 |1436|	Invalid Auth Method | |
 |1437|	Account not found | |
+|1438|	Invalid Discovery | |
 |1500|	Unknown error occurred | |
 |1501|	Queue not found | |
 |1502|	Database operation failed | |
