@@ -1,5 +1,5 @@
 All data that you want to transfer, should be in a [FHIR Bundle](https://www.hl7.org/fhir/bundle.html), forming the base PHR Envelope. A Bundle is a means of packaging multiple information of multiple types - either as disparate *Collection* or as *Document*. The entire bundle is referred as data "content". 
-* You can send over multiple such contents/bundles through the data transfer api. Please see the reference API [documentation](https://github.com/ProjectEKA/projecteka.github.io/blob/master/contracts/bridge-v1.yml) for details.   
+* You can send over multiple such contents/bundles through the data transfer api. Please see the reference API [documentation](https://github.com/ProjectEKA/projecteka.github.io/blob/master/contracts/hiu.yaml) for details.   
 * Note the content (bundle) itself must be encrypted. Please refer to the API documentation of how data should be sent over HTTPS. For encryption of the "content" or "bundle", you should refer to the API and Diffie-Hellman key exchange documentation. 
 * The relevant sections only focuses on the packaging information in FHIR resources' format. 
 
