@@ -3,6 +3,8 @@ All data that you want to transfer, should be in a [FHIR Bundle](https://www.hl7
 * Note the content (bundle) itself must be encrypted. Please refer to the API documentation of how data should be sent over HTTPS. For encryption of the "content" or "bundle", you should refer to the API and Diffie-Hellman key exchange documentation. 
 * The relevant sections only focuses on the packaging information in FHIR resources' format. 
 
+**NOTE:** In India, CDAC National Resource Center for EHR Standards provides a comprehensive [Implementer's Guide](https://nrces.in/ndhm/fhir/r4/index.html) to assist you to create FHIR documents compliant to the FHR standards. 
+
 ### The basic Bundle 
 ```
 {
