@@ -97,6 +97,7 @@ This page documents the error codes that are used in the reference system.
 | 3410| Expired Key Pair| | 
 | 3413| No Link Request Found| | 
 | 3416| Consent Artefact Not Found| | 
+| 3417| Invalid Consent Status| | 
 | 3429| Duplicate Request| | 
 | 3500| Internal Server Error | | 
 | 3501| OTP Generation Failed| | 
